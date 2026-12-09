@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>픽셀 크루 — 시제품 v2 (치우기 + 일꾼 떼 + 장치)</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='4' fill='%23f5c518'/%3E%3Crect x='4' y='4' width='8' height='8' fill='%23e0402f'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="v20261209161824/play/style.css">
+</head>
+<body>
+<main class="app">
+  <section class="game" aria-label="게임 화면">
+    <header class="hud">
+      <label class="pick">판 <select id="level"></select></label>
+      <div class="stat"><span>치운 양</span><b id="progress">0%</b></div>
+      <div class="stat"><span>점수</span><b id="score">0</b></div>
+      <div class="stat"><span>코인</span><b id="coins">0</b></div>
+      <div class="stat"><span>함께</span><b id="mult">×0</b></div>
+    </header>
+    <div class="stage-wrap">
+      <canvas id="stage" aria-label="그림과 일꾼, 작업 칸"></canvas>
+      <div id="banner" class="banner" hidden></div>
+      <div id="result" class="result" hidden></div>
+    </div>
+    <div id="cols" class="cols" aria-label="공격블럭 줄"></div>
+    <div class="tools">
+      <button type="button" class="btn" id="undo">되돌리기</button>
+      <button type="button" class="btn" id="extra">칸 하나 더</button>
+      <button type="button" class="btn" id="speed">1배속</button>
+      <button type="button" class="btn" id="restart">다시</button>
+    </div>
+    <p id="toast" class="toast" role="status" aria-live="polite"></p>
+  </section>
+  <aside class="side">
+    <label class="pick crew">일꾼 시안 <select id="crew"></select></label>
+    <div class="sound"><button type="button" class="btn" id="sfx">효과음</button><button type="button" class="btn" id="bgm">배경음</button></div>
+    <div id="guide" class="guide"></div>
+  </aside>
+</main>
+<script type="module" src="v20261209161824/play/js/ui.js"></script>
+</body>
+</html>
