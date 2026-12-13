@@ -1,0 +1,43 @@
+/* S6 마이페이지 — 그림 앨범(js/me.js, 2026-12-13 시안 가 + 현황판은 다의 나무 판). 상점과 같은 층(35) */
+.me { position: fixed; inset: 0; z-index: 35; color: var(--ink);
+  background-color: var(--bg); background-image: linear-gradient(rgba(233, 243, 214, .55), rgba(233, 243, 214, .55)), url(img/floor.jpg); background-size: cover; background-position: center; }
+:root[data-theme="dark"] .me { background-image: linear-gradient(rgba(20, 28, 18, .72), rgba(20, 28, 18, .72)), url(img/floor.jpg); }
+.me[hidden] { display: none; }
+.me-in { max-width: 480px; height: 100%; margin: 0 auto; display: flex; flex-direction: column; overflow-y: auto; padding: 0 12px 16px; box-sizing: border-box; }
+.me-top { display: flex; align-items: center; gap: 8px; padding: 14px 0 8px; flex: none; }
+.me-top h2 { margin: 0; font-size: 24px; font-family: var(--font-title); font-weight: 400; flex: 1; }
+.me-x { width: 44px; height: 44px; border-radius: 50%; border: 0; background: var(--card); color: var(--ink); font-size: 18px; box-shadow: 0 1px 3px rgba(0, 0, 0, .15); flex: none; cursor: pointer; }
+
+/* 나무 판(게임 점수판과 같은 나무) */
+.me-board { display: flex; border-radius: 14px; padding: 10px 6px; color: #fff4d8; flex: none;
+  background-image: repeating-linear-gradient(0deg, rgba(90, 55, 20, 0) 0 7px, rgba(90, 55, 20, .18) 7px 8px), linear-gradient(#946530, #7e5526);
+  box-shadow: inset 0 2px 0 rgba(255, 235, 190, .45), inset 0 -4px 0 #6b4820, 0 3px 6px rgba(60, 40, 10, .3); }
+.me-board div { flex: 1; text-align: center; } .me-board div + div { border-left: 2px solid rgba(60, 35, 10, .35); }
+.me-board b { display: block; font-size: 24px; font-weight: 900; text-shadow: 0 2px 0 #5a3a14; font-variant-numeric: tabular-nums; }
+.me-board small { font-size: 13px; font-weight: 700; }
+.me-sum { margin: 8px 2px 10px; font-size: 13px; font-weight: 700; word-break: keep-all; flex: none; }
+
+/* 액자 3열 */
+.me-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.me-card { background: #fffaf0; color: #33261a; border: 3px solid #c99a55; border-radius: 12px; padding: 6px 6px 4px; text-align: center; box-shadow: 0 3px 0 #8f6330; cursor: pointer; font: inherit; display: flex; flex-direction: column; align-items: center; min-width: 0; }
+:root[data-theme="dark"] .me-card { background: #3a3424; color: #f6efe6; border-color: #8f6a38; }
+.me-card canvas { width: 100%; aspect-ratio: 1; image-rendering: pixelated; display: block; }
+.me-card .n { font-size: 12px; font-weight: 800; margin-top: 2px; }
+.me-card.lock { background: rgba(255, 255, 255, .45); border-style: dashed; box-shadow: none; cursor: default; color: var(--ink); }
+:root[data-theme="dark"] .me-card.lock { background: rgba(0, 0, 0, .3); }
+.me-card.lock .q { width: 100%; aspect-ratio: 1; display: grid; place-items: center; font-size: 28px; font-weight: 900; opacity: .6; }
+.me-star { color: #b07800; font-size: 12px; letter-spacing: -1px; } .me-star i { color: #a89f88; font-style: normal; }
+:root[data-theme="dark"] .me-star { color: #ffc93a; } :root[data-theme="dark"] .me-star i { color: #8a836f; }
+
+/* 크게 보기 + 사진으로 저장 */
+.me-peek { position: fixed; inset: 0; background: rgba(30, 20, 8, .55); display: flex; align-items: center; justify-content: center; z-index: 36; }
+.me-peek[hidden] { display: none; }
+.me-peek .card { width: min(320px, 88vw); background: var(--card); color: var(--ink); border-radius: 20px; padding: 16px; text-align: center; box-shadow: 0 4px 0 var(--line), 0 8px 24px rgba(0, 0, 0, .3); }
+.me-peek canvas { width: 240px; max-width: 100%; aspect-ratio: 1; margin: 4px auto 8px; border-radius: 10px; background: #fffaf0; image-rendering: pixelated; display: block; }
+.me-peek h3 { margin: 0; font-size: 18px; } .me-peek .info { margin: 4px 0 12px; font-size: 14px; font-weight: 700; }
+.me-peek .me-star { font-size: 16px; }
+.me-save { width: 100%; min-height: 52px; border: 0; border-radius: 16px; background: var(--accent); color: var(--on-accent); font: inherit; font-size: 17px; font-weight: 800; box-shadow: 0 4px 0 var(--accent-d); cursor: pointer; }
+.me-replay { width: 100%; min-height: 52px; margin-top: 10px; border: 3px solid var(--accent-d); border-radius: 16px; background: var(--card); color: var(--ink); font: inherit; font-size: 16px; font-weight: 800; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1.2; }
+.me-replay small { font-size: 12px; font-weight: 700; color: var(--sub); }
+.me-msg { min-height: 1.4em; margin: 8px 0 0; font-weight: 800; font-size: 14px; }
+.me-close { margin-top: 2px; background: none; border: 0; font: inherit; color: var(--ink); font-size: 15px; font-weight: 700; min-height: 44px; width: 100%; cursor: pointer; }

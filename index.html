@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>꿀벌 먹방 퍼즐: 픽셀 그림</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='4' fill='%23f5c518'/%3E%3Crect x='4' y='4' width='8' height='8' fill='%23e0402f'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="v20261213212203/play/tokens.css">
+<link rel="stylesheet" href="v20261213212203/play/style.css">
+<link rel="stylesheet" href="v20261213212203/play/home.css">
+<link rel="stylesheet" href="v20261213212203/play/shop.css">
+<link rel="stylesheet" href="v20261213212203/play/me.css">
+<link rel="stylesheet" href="v20261213212203/play/result.css">
+<link rel="stylesheet" href="v20261213212203/play/hud.css">
+<script>/* 첫 그림 전에 화면 모드를 정해 깜빡임을 막는다(theme.js와 같은 규칙) */try{var t=localStorage.getItem("pixelcrew.theme");document.documentElement.dataset.theme=t==="dark"||(t!=="light"&&matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light"}catch(e){}</script>
+<style>.home-ad{display:none}</style>
+</head>
+<body>
+<main class="app">
+  <section class="game" aria-label="게임 화면">
+    <header class="hud">
+      <div class="hud-board">
+        <div class="stat sc"><span class="sr">점수</span><i class="ic score" aria-hidden="true"></i><b id="score">0</b></div>
+        <div class="stat co"><span class="sr">코인</span><i class="ic coin" aria-hidden="true"></i><b id="coins">0</b></div>
+        <div class="stat mu"><span class="sr">함께 일하는 작업 칸</span><i class="ic bee" aria-hidden="true"></i><b id="mult">×0</b></div>
+        <label class="pick"><select id="level" aria-label="판 고르기"></select></label>
+        <button type="button" class="gear" id="to-home" aria-label="판 지도" hidden>🗺️</button>
+        <button type="button" class="gear" id="settings" aria-label="설정" aria-haspopup="dialog">⚙︎</button>
+      </div>
+      <div class="stat prog" role="progressbar" aria-label="치운 양" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span class="track"><span class="fill"></span><i class="ic block" aria-hidden="true"></i></span><b id="progress">0%</b></div>
+    </header>
+    <div class="stage-wrap">
+      <div class="stage-clip"><canvas id="stage" aria-label="그림과 일꾼, 작업 칸. 두 손가락으로 키우고, 그림 블럭을 누르면 같은 색이 밝아져요"></canvas></div>
+      <div id="banner" class="banner" hidden></div>
+      <div id="result" class="result" hidden></div>
+    </div>
+    <div id="cols" class="cols" aria-label="공격블럭 줄"></div>
+    <div class="tools">
+      <button type="button" class="btn" id="undo">되돌리기</button>
+      <button type="button" class="btn" id="extra">칸 하나 더</button>
+      <button type="button" class="btn" id="speed">1배속</button>
+      <button type="button" class="btn" id="restart">다시</button>
+    </div>
+    <p id="toast" class="toast" role="status" aria-live="polite"></p>
+  </section>
+  <aside class="side">
+    <label class="pick crew">일꾼 시안 <select id="crew"></select></label>
+    <div id="guide" class="guide"></div>
+  </aside>
+</main>
+<script type="module" src="v20261213212203/play/js/ui.js"></script>
+</body>
+</html>

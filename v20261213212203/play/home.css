@@ -1,0 +1,72 @@
+/* S3 처음 화면 + 판 지도(js/home.js). 설정(50)·온보딩(40)·한마디(45)·코인 연출(60)보다 아래 */
+.home { position: fixed; inset: 0; z-index: 30; background: var(--bg); color: var(--ink);
+  background-image: linear-gradient(rgba(233, 243, 214, .55), rgba(233, 243, 214, .55)), url(img/floor.jpg); background-size: cover; background-position: center; }
+:root[data-theme="dark"] .home { background-image: linear-gradient(rgba(20, 28, 18, .72), rgba(20, 28, 18, .72)), url(img/floor.jpg); }
+.home[hidden] { display: none; }
+.home-in { max-width: 480px; height: 100%; margin: 0 auto; display: flex; flex-direction: column; }
+.home-top { display: flex; align-items: center; gap: 6px; padding: 12px 12px 6px; flex: none; }
+.home .chip { color: var(--ink); font-size: 14px; line-height: 1.2; vertical-align: 0; display: flex; align-items: center; gap: 5px; background: var(--card); border-radius: 999px; padding: 3px 10px 3px 4px; font-weight: 800; box-shadow: 0 1px 3px rgba(0, 0, 0, .15); min-height: 32px; }
+.home .coin { width: 22px; height: 22px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #ffe58a, #f2b01e 60%, #b9801a); box-shadow: inset 0 0 0 2px #c98d16; }
+.home .jar { flex: 1; min-width: 0; } .home .jar img { width: 24px; height: 26px; object-fit: contain; }
+.home .meter { flex: 1; height: 10px; border-radius: 5px; background: var(--line); overflow: hidden; } .home .meter i { display: block; height: 100%; background: var(--accent); }
+.home-gear { width: 44px; height: 44px; border: 0; padding: 0; background: none; flex: none; cursor: pointer; } .home-gear img { width: 40px; height: 40px; }
+
+.home-map { flex: 1; min-height: 0; position: relative; overflow-x: hidden; overflow-y: auto; scrollbar-width: none; }
+.home-map::-webkit-scrollbar { display: none; }
+.home-track { position: relative; width: 330px; margin: 0 auto; }
+.home-track svg { position: absolute; inset: 0; overflow: visible; }
+/* 꽃길(시안 home-v2 가): 흙길 + 가장자리 그림자 + 깬 구간 꿀빛 발자국 */
+.home-track .road-edge { fill: none; stroke: #b98d55; stroke-width: 30; stroke-linecap: round; opacity: .55; }
+.home-track .road { fill: none; stroke: #efdcae; stroke-width: 24; stroke-linecap: round; }
+.home-track .road-grain { fill: none; stroke: #e2c88f; stroke-width: 24; stroke-linecap: round; stroke-dasharray: 1 9; opacity: .8; }
+.home-track .road-done { fill: none; stroke: #f7c13d; stroke-width: 7; stroke-linecap: round; stroke-dasharray: 9 9; }
+.home-track .tuft { stroke: #6aa845; stroke-width: 2; fill: none; stroke-linecap: round; }
+:root[data-theme="dark"] .home-track .road { stroke: #b7a27a; } :root[data-theme="dark"] .home-track .road-grain { stroke: #a48f68; } :root[data-theme="dark"] .home-track .road-edge { stroke: #5a4326; }
+.home-fly { position: absolute; left: 0; z-index: 3; pointer-events: none; display: none; }
+.home-node { position: absolute; transform: translate(-50%, -50%); border-radius: 50%; padding: 0; border: 4px solid var(--card); background: var(--card); box-shadow: 0 2px 4px rgba(0, 0, 0, .25); cursor: pointer; width: 54px; height: 54px; font: inherit; color: var(--ink); }
+.home-node canvas { width: 100%; height: 100%; border-radius: 50%; display: block; }
+.home-node.now { width: 84px; height: 84px; border-color: var(--accent); box-shadow: 0 0 0 5px color-mix(in srgb, var(--accent) 40%, transparent), 0 4px 8px rgba(0, 0, 0, .25); }
+.home-node.soon { width: 50px; height: 50px; } .home-node.soon canvas { filter: grayscale(1) contrast(.8); opacity: .75; }
+.home-node.soon::after { content: "🔒"; position: absolute; right: -6px; top: -6px; font-size: 12px; width: 20px; height: 20px; border-radius: 50%; background: var(--card); display: grid; place-items: center; box-shadow: 0 1px 2px rgba(0, 0, 0, .25); }
+.home-node .n { position: absolute; bottom: -12px; left: 50%; transform: translateX(-50%); background: var(--card); border-radius: 8px; padding: 0 6px; font-size: 14px; font-family: var(--font-title); font-weight: 400; white-space: nowrap; }
+.home-node.now .n { background: var(--accent); color: var(--on-accent); }
+.home-node .hard { position: absolute; top: -9px; left: -16px; font-size: 10px; line-height: 16px; letter-spacing: -2px; background: #fff8e6; border: 2px solid var(--danger); border-radius: 8px; padding: 0 5px 0 3px; white-space: nowrap; filter: none; } /* 고추 개수(빨간 바탕이면 고추가 안 보여 크림 바탕 + 빨간 테) */
+.home-bee { position: absolute; width: 44px; transform: translate(-50%, 0); pointer-events: none; z-index: 2; }
+.home-bee.fly { transition: left .9s cubic-bezier(.5, -.3, .4, 1.3), top .9s ease-in-out; }
+.home-peek { position: sticky; bottom: 8px; margin: 0 14px; background: var(--card); border: 3px solid var(--accent); border-radius: 14px; padding: 6px 10px; font-size: 13px; font-weight: 700; opacity: 0; transform: translateY(6px); transition: .2s; pointer-events: none; z-index: 3; }
+.home-peek.on { opacity: 1; transform: none; }
+
+.home-foot { padding: 6px 12px 0; flex: none; }
+.home-items { display: flex; gap: 6px; justify-content: center; margin-bottom: 8px; }
+.home-items span { display: flex; align-items: center; gap: 3px; background: var(--card); border-radius: 12px; padding: 2px 8px 2px 3px; font-weight: 800; font-size: 13px; }
+.home-items img { width: 26px; height: 22px; object-fit: contain; }
+/* 시작 = 나무 간판 + 둥근 꿀 시작(2026-12-13 시안 home-v2 다 — 점수판·그림 앨범과 같은 나무). 고추는 크림 칩 위라 또렷 */
+.home-start { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 68px; cursor: pointer; font: inherit; text-align: left; border: 0; border-radius: 18px; padding: 7px 7px 7px 14px; color: #fff4d8;
+  background-image: repeating-linear-gradient(0deg, rgba(90, 55, 20, 0) 0 7px, rgba(90, 55, 20, .18) 7px 8px), linear-gradient(#946530, #7e5526);
+  box-shadow: inset 0 2px 0 rgba(255, 235, 190, .45), inset 0 -4px 0 #6b4820, 0 3px 6px rgba(60, 40, 10, .3); }
+.home-start .no { font-family: var(--font-title); font-size: 26px; text-shadow: 0 2px 0 #5a3a14; flex: none; white-space: nowrap; }
+.home-start .t { flex: 1; min-width: 0; border-left: 2px solid rgba(60, 35, 10, .35); padding-left: 10px; }
+.home-start .t b { display: block; font-size: 16px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .home-start .t small { font-size: 13px; font-weight: 700; }
+.home-start .pep { background: #fff4d8; border-radius: 6px; padding: 0 5px 0 3px; letter-spacing: -2px; }
+.home-start .go { flex: none; display: flex; align-items: center; gap: 4px; height: 54px; padding: 0 18px 0 16px; border-radius: 27px; font-family: var(--font-title); font-size: 21px; color: #5a3410; white-space: nowrap;
+  background: radial-gradient(circle at 40% 30%, #ffe590, #f4ae2a 70%); box-shadow: inset 0 2px 0 rgba(255, 255, 255, .6), 0 4px 0 #5a3a14; }
+.home-start .go i { font-style: normal; font-size: 15px; }
+.home-start:active .go { transform: translateY(3px); box-shadow: inset 0 2px 0 rgba(255, 255, 255, .6), 0 1px 0 #5a3a14; }
+.home-nav { display: flex; gap: 2px; margin: 6px 12px 8px; padding: 4px; background: var(--card); border-radius: 22px; box-shadow: 0 3px 0 var(--line), 0 4px 10px rgba(0, 0, 0, .12); flex: none; }
+.home-nav button { flex: 1; border: 0; background: none; color: var(--ink); font: inherit; font-weight: 700; font-size: 12px; min-height: 62px; border-radius: 18px; display: flex; flex-direction: column; align-items: center; gap: 1px; cursor: pointer; }
+.home-nav img { width: 40px; height: 40px; object-fit: contain; transition: transform .15s; }
+.home-nav button[aria-current=page] { background: color-mix(in srgb, var(--accent) 30%, transparent); }
+.home-nav button[aria-current=page] img { transform: scale(1.12) translateY(-2px); }
+.home-ad { flex: none; height: 54px; margin: 0 12px 12px; border: 2px dashed var(--line); border-radius: 10px; display: grid; place-items: center; font-size: 12px; color: var(--sub); }
+@media (prefers-reduced-motion: no-preference) {
+  .home-node.now { animation: home-glow 1.6s ease-in-out infinite; } @keyframes home-glow { 50% { box-shadow: 0 0 0 9px color-mix(in srgb, var(--accent) 25%, transparent); } }
+  /* 가볍게 움직이는 것들(2026-12-13 "벌 캐릭터등 각 요소가 가볍게 움직이는 모습"): 꿀벌 둥실·날갯짓, 깬 판 떠 있기, 길가 꽃 살랑, 나비 두 마리 */
+  .home-bee:not(.fly) { animation: home-bob 1.8s ease-in-out infinite; } @keyframes home-bob { 50% { transform: translate(-50%, -6px) rotate(-4deg); } }
+  .home-node.done { animation: home-float 3.2s ease-in-out infinite; } @keyframes home-float { 50% { transform: translate(-50%, calc(-50% - 3px)); } }
+  .home-track .flw { transform-box: fill-box; transform-origin: 50% 100%; animation: home-sway 2.6s ease-in-out infinite; } @keyframes home-sway { 50% { transform: rotate(7deg); } }
+  .home-fly { display: block; animation: home-flit 14s linear infinite; } .home-fly .w { transform-box: fill-box; transform-origin: 50% 50%; animation: home-wing .3s ease-in-out infinite; }
+  @keyframes home-flit { 0% { transform: translate(-40px, 0) rotate(0); } 25% { transform: translate(90px, -40px) rotate(10deg); } 50% { transform: translate(220px, 10px) rotate(-6deg); } 75% { transform: translate(330px, -30px) rotate(8deg); } 100% { transform: translate(400px, 0) rotate(0); } }
+  @keyframes home-wing { 50% { transform: scaleX(.3); } }
+}
+@media (prefers-reduced-motion: reduce) { .home-bee.fly { transition: none; } }
+.pick[hidden] { display: none; } /* 처음 화면이 있으면 판 고르기는 지도가 맡는다 */

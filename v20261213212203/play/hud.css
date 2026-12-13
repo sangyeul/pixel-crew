@@ -1,0 +1,32 @@
+/* 게임 화면 위 점수판(2026-12-12 시안 hud-pick/: 사용자 "가의 나무 간판 + 다의 진행률", "숫자에 따라 각 점수영역이 가변적이면 정신사나와. 최대 숫자 영역을 고려해서 너비를 고정")
+   나무 판자 한 장에 그림 + 숫자(점수·코인·함께) + 지도·설정 단추, 그 아래 꿀이 차오르는 치운 양 막대.
+   나무 색은 크림 숫자(#fff4d8)와 대비 4.5 이상(밝은 쪽 #946530 = 4.61). 숫자 칸 너비는 고정: 점수·코인 6자("99,999") · 함께 2자("×5"). 점검 scripts/check-hud.mjs */
+.hud { margin-bottom: 6px; }
+.hud-board .mu { margin-right: auto; } .hud-board .pick { min-width: 0; } .hud-board .pick select { max-width: 92px; min-height: 36px; } /* 주소로 판을 열 때만 보인다(점검·시험용) — 지도 단추 자리 */
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.hud-board { display: flex; align-items: center; gap: 4px; height: 44px; box-sizing: border-box; padding: 0 2px 0 12px; border-radius: 14px; position: relative;
+  background-image: repeating-linear-gradient(0deg, transparent 0 7px, rgba(90, 55, 20, .18) 7px 8px), linear-gradient(#946530, #7e5526);
+  box-shadow: inset 0 2px 0 rgba(255, 235, 190, .45), inset 0 -4px 0 #6b4820, 0 3px 6px rgba(60, 40, 10, .3); }
+.hud-board::before { content: ''; position: absolute; left: 4px; top: 50%; width: 5px; height: 5px; margin-top: -2.5px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #e6d8c0, #6d5a40); }
+:root[data-theme="dark"] .hud-board { background-image: repeating-linear-gradient(0deg, transparent 0 7px, rgba(0, 0, 0, .2) 7px 8px), linear-gradient(#7a5a30, #5a3f1e); }
+.hud-board .stat { flex: none; display: flex; align-items: center; gap: 3px; padding: 2px 4px; border-radius: 8px; }
+.hud-board .stat + .stat { border-left: 2px solid rgba(60, 35, 10, .35); box-shadow: inset 1px 0 0 rgba(255, 230, 180, .2); padding-left: 6px; }
+.hud-board .stat b { display: block; color: #fff4d8; font-size: 15px; font-weight: 900; line-height: 1.2; text-shadow: 0 2px 0 #5a3a14; font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; }
+.hud-board .sc b, .hud-board .co b { width: 6ch; } .hud-board .mu b { width: 2.2ch; }
+.hud-board .stat.short { background: #b42a1e; } /* 코인이 모자랄 때(경제) */
+.hud-board .gear { background: #f4d9a8; box-shadow: 0 3px 0 #6b4820; }
+:root[data-theme="dark"] .hud-board .gear { background: #5a4630; color: #fff4d8; box-shadow: 0 3px 0 #3a2a14; }
+.ic { display: inline-block; flex: none; width: 16px; height: 16px; background: center / contain no-repeat; }
+.ic.score { width: 14px; height: 18px; background: radial-gradient(circle at 40% 62%, #fff6c8 0 14%, #ffc21f 40%, #d98a0a 100%); clip-path: path('M7 0 C 7 0 14 9 14 12 A 7 7 0 0 1 0 12 C 0 9 7 0 7 0 Z'); }
+.ic.coin { border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff6c8 0 18%, #ffd23c 35%, #d99a12 100%); box-shadow: inset 0 0 0 2px #8a5a0a; }
+.ic.bee { width: 20px; height: 20px; background-image: url(img/bee-front.png); }
+.ic.block { background-image: url(img/block-orange.png); }
+/* 치운 양: 꿀이 차오르는 얇은 막대 + 오른쪽 %(--p = 0~100%). 높이를 아끼려고 막대 10px·글자는 옆에 */
+.hud .prog { display: flex; align-items: center; gap: 6px; margin-top: 4px; height: 12px; }
+.hud .prog .track { position: relative; flex: 1; height: 10px; border-radius: 999px; background: rgba(90, 60, 20, .18); box-shadow: inset 0 2px 0 rgba(0, 0, 0, .12); }
+:root[data-theme="dark"] .hud .prog .track { background: rgba(255, 255, 255, .12); }
+.hud .prog .fill { position: absolute; inset: 0 auto 0 0; width: var(--p, 0%); border-radius: 999px; background: linear-gradient(#ffe27a, #f2a41c); box-shadow: inset 0 -2px 0 rgba(170, 100, 10, .35), inset 0 2px 0 rgba(255, 255, 255, .6); transition: width .3s; }
+.hud .prog .ic { position: absolute; top: -4px; left: clamp(0px, calc(var(--p, 0%) - 9px), calc(100% - 18px)); width: 18px; height: 18px; transition: left .3s; }
+.hud .prog b { flex: none; width: 4ch; text-align: right; font: 900 11px/1 system-ui, sans-serif; color: var(--ink); font-variant-numeric: tabular-nums; }
+/* 폭 360(작은 안드로이드 폰)에서 설정 단추가 3px 넘쳤다(2026-12-13 실측) — 숫자 칸 너비는 그대로, 사이 간격만 줄인다 */
+@media (max-width: 374px) { .hud-board { gap: 2px; padding-left: 10px; } .hud-board .stat { padding: 2px 3px; gap: 2px; } .hud-board .stat + .stat { padding-left: 4px; } }

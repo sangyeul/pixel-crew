@@ -1,0 +1,46 @@
+/* S4 이긴 창(js/result.js) — 게임 위 전체를 덮는다. 처음 화면(30)·온보딩(40)·한마디(45)·설정(50)보다 아래 */
+.result.wr { position: fixed; inset: 0; z-index: 25; background: rgba(0, 0, 0, .38); border-radius: 0; box-shadow: none; padding: 16px 14px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; overflow: hidden; cursor: default; }
+.result.wr[hidden] { display: none; }
+.result.wr.playing { cursor: pointer; }
+.wr-pic { width: 170px; height: 170px; flex: none; background: var(--card); border-radius: 16px; padding: 8px; box-sizing: border-box; box-shadow: 0 4px 10px rgba(0, 0, 0, .3); }
+.wr-pic canvas { width: 100%; height: 100%; display: block; image-rendering: pixelated; }
+.wr.intro .wr-pic { transform: scale(1.45); margin-bottom: 64px; }
+/* .result p(흐린 글자 14px)보다 강하게 — 2026-12-11 전에는 이 규칙에 덮여 완성 제목이 흐린 갈색 14px로 나왔다 */
+.result.wr .wr-title { display: none; margin: 0; font-size: 30px; font-family: var(--font-title); font-weight: 400; color: #fff; text-shadow: var(--title-shadow); -webkit-font-smoothing: antialiased; }
+.wr.intro .wr-title { display: block; animation: wr-in .3s ease-out .5s both; }
+.wr-card { display: none; width: 100%; max-width: 360px; box-sizing: border-box; background: var(--card); color: var(--ink); border-radius: 22px; padding: 14px 14px 12px; text-align: center;
+  box-shadow: 0 6px 0 var(--line), 0 12px 30px rgba(0, 0, 0, .3); }
+.wr.shown .wr-card { display: block; animation: wr-pop .28s cubic-bezier(.3, 1.5, .6, 1); }
+.wr-card h2 { margin: 0; font-size: 22px; font-weight: 900; }
+.wr-name { margin: 0 0 4px; color: var(--sub); font-size: 13px; font-weight: 700; }
+.wr-stars { display: flex; justify-content: center; gap: 6px; margin: 2px 0 4px; }
+.wr-stars svg { width: 40px; height: 40px; transition: transform .2s cubic-bezier(.3, 1.8, .6, 1); } .wr-stars svg:nth-child(2) { transform: translateY(-7px); }
+.wr-stars path { fill: var(--star-off, #e2d9c4); stroke: rgba(0, 0, 0, .12); stroke-width: 1; } .wr-stars .lit path { fill: #ffc531; stroke: #c98d16; }
+:root[data-theme="dark"] .wr-stars { --star-off: #4a5340; }
+.wr-stars .pop { transform: scale(1.25); } .wr-stars .pop:nth-child(2) { transform: translateY(-7px) scale(1.25); }
+.wr-score { margin: 0; font-size: 13px; color: var(--sub); font-weight: 700; } .wr-score b { color: var(--ink); font-size: 18px; }
+.wr-row { display: flex; align-items: center; gap: 8px; background: color-mix(in srgb, var(--line) 45%, transparent); border-radius: 14px; padding: 6px 10px; margin-top: 6px; text-align: left; }
+.wr-row img { width: 34px; height: 36px; object-fit: contain; flex: none; }
+.wr-meter { flex: 1; height: 14px; border-radius: 7px; background: var(--line); overflow: hidden; box-shadow: inset 0 1px 2px rgba(0, 0, 0, .15); }
+.wr-meter i { display: block; height: 100%; width: 0; background: linear-gradient(#ffd75a, #f2a81e); border-radius: 7px; }
+.wr-pct { font-weight: 900; min-width: 44px; text-align: right; }
+.wr-box { display: none; margin: 6px 0 0; font-size: 13px; font-weight: 800; align-items: center; justify-content: center; gap: 4px; }
+.wr-box.on { display: flex; } .wr-box img { width: 28px; height: 24px; object-fit: contain; }
+.wr-coin { width: 30px; height: 30px; border-radius: 50%; flex: none; background: radial-gradient(circle at 35% 35%, #ffe58a, #f2b01e 60%, #b9801a); box-shadow: inset 0 0 0 2px #c98d16; }
+.wr-coins { flex: 1; font-size: 12px; color: var(--sub); line-height: 1.3; } .wr-coins b { display: block; color: var(--ink); font-size: 18px; }
+.wr-note { margin: 8px 0 0; font-size: 14px; color: var(--sub); font-weight: 700; }
+.wr-btns { visibility: hidden; margin-top: 10px; display: grid; gap: 7px; } .wr-btns.on { visibility: visible; animation: wr-in .25s ease-out; }
+.wr .wr-ad { background: transparent; border: 2px solid var(--accent); color: var(--ink); box-shadow: none; min-height: 40px; }
+.wr-ad span { display: inline-block; background: var(--accent); color: var(--on-accent); border-radius: 6px; font-size: 11px; padding: 0 5px; margin-right: 4px; vertical-align: 1px; }
+.wr-two { display: flex; gap: 7px; }
+.wr .wr-next { flex: 2; font-size: 18px; font-weight: 900; }
+.wr .wr-again { flex: 1; background: var(--line); color: var(--ink); }
+.wr-skip { position: absolute; top: 12px; right: 12px; font-size: 11px; background: rgba(0, 0, 0, .5); color: #fff; border-radius: 8px; padding: 1px 7px; display: none; }
+.wr.playing .wr-skip { display: block; }
+.wr-drop { position: absolute; width: 10px; height: 13px; border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%; background: #f6b21e; pointer-events: none; z-index: 2; }
+.wr-bee { position: absolute; width: 40px; z-index: 3; pointer-events: none; transition: left .45s ease-out, transform .3s; }
+.wr-bee.pour { transform: rotate(-18deg); }
+@keyframes wr-pop { from { opacity: 0; transform: scale(.9); } }
+@keyframes wr-in { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .wr-stars svg { transition: none; } .wr-card, .wr-btns.on, .wr.intro .wr-title { animation: none; } }
